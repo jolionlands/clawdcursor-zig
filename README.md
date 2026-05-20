@@ -1,8 +1,49 @@
+# clawdcursor-zig
+
+**Pure-Zig 0.16 port of [`AmrDab/clawdcursor`](https://github.com/AmrDab/clawdcursor)** for use as an MCP server by Claude Code and pid.
+
+- Single static binary (~1 MB ReleaseSafe), ~12 MB RSS at idle
+- Stdio MCP transport that matches upstream `clawdcursor mcp`
+- Windows backend is primary (extern bindings to `user32` / `gdi32` / `kernel32`); Linux + macOS compile as stubs
+- Upstream TypeScript source preserved under [`legacy/typescript/`](legacy/typescript/) for reference
+- MIT license, attribution preserved — see [`LICENSE`](LICENSE)
+
+## Quickstart (Windows)
+
+```pwsh
+C:\zig\zig-x86_64-windows-0.16.0\zig.exe build -Doptimize=ReleaseSafe
+# binary at zig-out/bin/clawdcursor-zig.exe
+.\scripts\smoke.ps1
+```
+
+Wire to Claude Code by editing `~/.claude.json`:
+
+```jsonc
+{
+  "mcpServers": {
+    "clawdcursor": {
+      "command": "C:/Users/kalli/Development/clawdcursor-zig/zig-out/bin/clawdcursor-zig.exe",
+      "args": []
+    }
+  }
+}
+```
+
+## Status
+
+v0.1 ships 12 tools on Windows: `get_screen_size`, `wait`, `get_windows`, `focus_window`, `mouse_click`, `mouse_move`, `mouse_down`, `mouse_up`, `type_text`, `key_press`, `key_down`, `key_up`, `screenshot_full`. See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the phase plan covering the remaining ~85 upstream tools.
+
+---
+
+The README below is preserved from upstream `AmrDab/clawdcursor` for reference. Most of it describes the TypeScript daemon, which now lives under `legacy/typescript/`.
+
+---
+
 <p align="center">
   <img src="docs/favicon.svg" width="96" alt="Clawd Cursor">
 </p>
 
-<h1 align="center">Clawd Cursor</h1>
+<h1 align="center">Clawd Cursor (upstream)</h1>
 
 <p align="center">
   <strong>A cursor and a keyboard for any AI agent on a real desktop.</strong><br>
